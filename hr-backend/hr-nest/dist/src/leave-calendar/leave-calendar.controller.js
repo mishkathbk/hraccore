@@ -27,9 +27,6 @@ let LeaveCalendarController = class LeaveCalendarController {
     listSearch(q = '', companyId) {
         return this.leaveCalendarService.listSearch(q, companyId);
     }
-    listCustomized(companyId) {
-        return this.leaveCalendarService.listCustomized(companyId);
-    }
     listPagination(dto, companyId) {
         return this.leaveCalendarService.listPagination(dto, companyId);
     }
@@ -58,13 +55,7 @@ __decorate([
     __metadata("design:paramtypes", [Object, Number]),
     __metadata("design:returntype", void 0)
 ], LeaveCalendarController.prototype, "listSearch", null);
-__decorate([
-    (0, common_1.Get)('list/customized'),
-    __param(0, (0, user_decorator_1.CurrentUser)('companyId')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number]),
-    __metadata("design:returntype", void 0)
-], LeaveCalendarController.prototype, "listCustomized", null);
+
 __decorate([
     (0, common_1.Post)('list/pagination'),
     (0, common_1.HttpCode)(common_1.HttpStatus.OK),

@@ -203,16 +203,4 @@ export class LeaveCalendarService {
     this.logger.log(`ListSearch completed | count=${records.length}`);
     return records;
   }
-
-  // ── GET /api/leave-calendar/list/customized ──────────────────────────────
-  async listCustomized(companyId: number) {
-    this.logger.log(`ListCustomized started | companyId=${companyId}`);
-
-    const records = await this.prisma.hrmLeaveCalendar.findMany({
-      where: { companyid: companyId },
-    });
-
-    this.logger.log(`ListCustomized completed | count=${records.length}`);
-    return records;
-  }
 }

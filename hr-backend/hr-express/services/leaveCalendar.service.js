@@ -222,13 +222,3 @@ export const listSearch = async (search = '', companyId) => {
   return records;
 };
 
-export const listCustomized = async (companyId) => {
-  log.info('ListCustomized started', { companyId });
-
-  const records = await prisma.hrmLeaveCalendar.findMany({
-    where: { CompanyId: companyId },
-  });
-
-  log.info('ListCustomized completed', { companyId, count: records.length });
-  return records;
-};

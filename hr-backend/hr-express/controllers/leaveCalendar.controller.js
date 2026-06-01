@@ -105,13 +105,3 @@ export const listSearch = async (req, res) => {
     return errorResponse(res, err.message);
   }
 };
-
-// GET /api/leave-calendar/list/customized
-export const listCustomized = async (req, res) => {
-  try {
-    const data = await leaveCalendarService.listCustomized(req.companyId);
-    return successResponse(res, data);
-  } catch (err) {
-    return errorResponse(res, err.message);
-  }
-};

@@ -156,14 +156,6 @@ let LeaveCalendarService = LeaveCalendarService_1 = class LeaveCalendarService {
         this.logger.log(`ListSearch completed | count=${records.length}`);
         return records;
     }
-    async listCustomized(companyId) {
-        this.logger.log(`ListCustomized started | companyId=${companyId}`);
-        const records = await this.prisma.hrmLeaveCalendar.findMany({
-            where: { companyid: companyId },
-        });
-        this.logger.log(`ListCustomized completed | count=${records.length}`);
-        return records;
-    }
 };
 exports.LeaveCalendarService = LeaveCalendarService;
 exports.LeaveCalendarService = LeaveCalendarService = LeaveCalendarService_1 = __decorate([

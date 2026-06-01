@@ -8,7 +8,6 @@ import {
   list,
   listPagination,
   listSearch,
-  listCustomized,
 } from '../controllers/leaveCalendar.controller.js';
 
 const router = Router();
@@ -16,7 +15,6 @@ const router = Router();
 router.use(authMiddleware);
 
 router.get('/list/search',     listSearch);
-router.get('/list/customized', listCustomized);
 router.post('/list/pagination', listPagination);
 
 router.get('/',     list);

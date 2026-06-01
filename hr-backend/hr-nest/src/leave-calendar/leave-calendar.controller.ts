@@ -36,11 +36,6 @@ export class LeaveCalendarController {
     return this.leaveCalendarService.listSearch(q, companyId);
   }
 
-  // GET /api/leave-calendar/list/customized
-  @Get('list/customized')
-  listCustomized(@CurrentUser('companyId') companyId: number) {
-    return this.leaveCalendarService.listCustomized(companyId);
-  }
 
   // POST /api/leave-calendar/list/pagination
   // Body: { search?, filterList?, offset?, limit? }
