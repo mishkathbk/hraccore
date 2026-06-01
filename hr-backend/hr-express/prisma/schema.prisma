@@ -1,0 +1,36 @@
+// This is your Prisma schema file.
+// Learn more: https://pris.ly/d/prisma-schema
+//
+// To apply this schema to an existing DB: npx prisma db pull
+// To generate the Prisma client:          npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// hrm_leavecalendar  (Holiday / Leave Calendar Master)
+// ─────────────────────────────────────────────────────────────────────────────
+model HrmLeaveCalendar {
+  LeaveCalendarId Int       @id @default(autoincrement())
+  LeaveCode       String    @db.NVarChar(50)
+  LeaveName       String    @db.NVarChar(200)
+  FromDate        DateTime
+  ToDate          DateTime
+  StatusCd        Int       @default(1)
+  Description     String?   @db.NVarChar(500)
+  CompanyId       Int
+  IsDeleted       Boolean   @default(false)
+  CreateBy        Int?
+  CreateDate      DateTime? @default(now())
+  ModifyBy        Int?
+  ModifyDate      DateTime?
+  DeleteBy        Int?
+  DeleteDate      DateTime?
+
+  @@map("hrm_leavecalendar")
+}
